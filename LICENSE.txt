@@ -1,0 +1,13 @@
+WEB APP CR VALUE UNICO
+Copyright (c) 2026 FinancePlus.Tech
+
+Tutti i diritti riservati.
+
+Il software, la documentazione, la grafica e gli algoritmi contenuti in questo
+repository sono destinati all'uso autorizzato dal titolare. È vietata la
+riproduzione, distribuzione, modifica, cessione o pubblicazione a terzi senza
+preventiva autorizzazione scritta.
+
+Gli indicatori, gli score e le stime prodotti dal software hanno natura
+consulenziale e non costituiscono rating ufficiali, delibere bancarie o
+garanzie di concessione del credito.

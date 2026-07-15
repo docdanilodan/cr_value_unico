@@ -1,0 +1,7 @@
+{
+  "project": "WEB APP CR VALUE UNICO",
+  "version": "4.1 GitHub PRO - formati universali",
+  "main_file": "WEB_APP_CR_VALUE_UNICO.py",
+  "framework": "Streamlit",
+  "documentation": "docs/Guida_WEB_APP_CR_VALUE_UNICO.pdf"
+}
