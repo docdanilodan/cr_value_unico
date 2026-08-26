@@ -1197,8 +1197,29 @@ def page_settings() -> None:
     st.info("Per PDF scansiti installare anche Tesseract OCR nel sistema operativo. Per uso multiutente o cloud e opportuno sostituire SQLite con PostgreSQL e aggiungere autenticazione, cifratura e controllo ruoli.")
 
 
+def require_access_password() -> bool:
+    try:
+        expected = st.secrets.get("ACCESS_PASSWORD", "")
+    except Exception:
+        expected = ""
+    if not expected:
+        return True
+    if st.session_state.get("_access_ok"):
+        return True
+    st.title("🔒 Accesso protetto")
+    pwd = st.text_input("Password di accesso", type="password")
+    if st.button("Entra"):
+        if pwd == expected:
+            st.session_state["_access_ok"] = True
+            st.rerun()
+        else:
+            st.error("Password errata.")
+    return False
+
+
 def main() -> None:
     st.set_page_config(page_title=APP_NAME,page_icon="📊",layout="wide",initial_sidebar_state="expanded")
+    if not require_access_password(): return
     ensure_dirs(); init_db(); st.markdown(CSS,unsafe_allow_html=True)
     page=sidebar()
     pages={"Dashboard":page_dashboard,"Cliente 360":page_clients,"Documenti":page_documents,"Analisi CR":page_cr,"Bilancio & KPI":page_balance,"Analisi CC/Flussi":page_cashflow,"Valutazione Integrata":page_integrated,"Report e Archivio":page_reports,"Backup & Impostazioni":page_settings}
